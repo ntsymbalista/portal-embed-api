@@ -45,7 +45,7 @@ diff:
     name: $CI_COMMIT_BRANCH
     action: prepare
   script:
-    - gl-helmfile --file $CI_PROJECT_DIR/helmfile.yaml diff --suppress-secrets
+    - gl-helmfile  -e $CI_COMMIT_BRANCH --file $CI_PROJECT_DIR/helmfile.yaml diff --suppress-secrets
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
       when: never
