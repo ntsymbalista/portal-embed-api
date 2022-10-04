@@ -60,7 +60,7 @@ sync:
     name: $CI_COMMIT_BRANCH
   script:
     - gl-ensure-namespace gitlab-managed-apps
-    - gl-helmfile --file $CI_PROJECT_DIR/helmfile.yaml sync
+    - gl-helmfile -e $CI_COMMIT_BRANCH --file $CI_PROJECT_DIR/helmfile.yaml sync
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
       when: never
