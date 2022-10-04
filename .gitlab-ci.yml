@@ -50,14 +50,13 @@ diff:
       when: never
     - if: $CI_COMMIT_BRANCH == "prod"
 
-sync-prod:
+sync:
   extends: .base
   stage: sync
   tags:
     - arm64
   environment:
     name: $CI_COMMIT_BRANCH
-    action: prepare
   script:
     - gl-ensure-namespace gitlab-managed-apps
     - gl-helmfile --file $CI_PROJECT_DIR/helmfile.yaml sync
