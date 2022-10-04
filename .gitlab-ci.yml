@@ -16,6 +16,7 @@ stages:
 
 prepare:
   stage: .pre
+  image: docker:latest
   tags:
     - arm64
   script:
@@ -23,6 +24,7 @@ prepare:
         echo APP_VERSION=$(grep -E -o "(appVersion: )(.*)" helm/Chart.yaml | cut -d\" -f2) >> build.env
       - echo KUBE_CONTEXT=toristy-dev/kube-deploy:tori-prod-gitlab-agent >> build.env
       - echo HELM_EXPERIMENTAL_OCI=1 >> build.env
+      - docker login -u "$NEXUS_USER" -p "$NEXUS_SECRET" docker.toristy.com
   artifacts:
     reports:
       dotenv: build.env
