@@ -31,7 +31,7 @@ prepare:
   image: docker.toristy.com/infra/kubedeploy:latest
   before_script:
     - |
-      chmod 400 "$KUBECONFIG"   # Workaround for https://gitlab.com/gitlab-org/gitlab/-/issues/327912      
+      chmod 400 "$KUBECONFIG"    # Workaround for https://gitlab.com/gitlab-org/gitlab/-/issues/327912      
       gl-use-kube-context
 
 diff:
