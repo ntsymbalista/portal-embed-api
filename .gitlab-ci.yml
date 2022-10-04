@@ -40,9 +40,9 @@ diff:
   stage: diff
   tags:
     - arm64
-#  environment:
-#    name: prod
-#    action: prepare
+  environment:
+    name: $CI_COMMIT_BRANCH
+    action: prepare
   script:
     - gl-helmfile --file $CI_PROJECT_DIR/helmfile.yaml diff --suppress-secrets
   rules:
@@ -50,13 +50,14 @@ diff:
       when: never
     - if: $CI_COMMIT_BRANCH == "prod"
 
-sync:
+sync-prod:
   extends: .base
   stage: sync
   tags:
     - arm64
   environment:
-    name: production
+    name: $CI_COMMIT_BRANCH
+    action: prepare
   script:
     - gl-ensure-namespace gitlab-managed-apps
     - gl-helmfile --file $CI_PROJECT_DIR/helmfile.yaml sync
