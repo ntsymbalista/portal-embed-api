@@ -31,6 +31,7 @@ prepare:
   image: docker.toristy.com/infra/kubedeploy:latest
   before_script:
     - |
+      echo $DOCKER_AUTH_CONFIG
       chmod 400 "$KUBECONFIG"    # Workaround for https://gitlab.com/gitlab-org/gitlab/-/issues/327912      
       gl-use-kube-context
 
