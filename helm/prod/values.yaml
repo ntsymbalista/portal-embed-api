@@ -1,0 +1,132 @@
+
+php-nginx:
+  image:
+    repository: docker.toristy.com/toristy/portal/nginx
+  ingress:
+    annotations:
+      alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-central-1:171481052036:certificate/a915774e-ce82-43b1-a7f1-900c6c6c4624
+      alb.ingress.kubernetes.io/healthcheck-path: /health.php
+    hosts:
+      - host: portal.d.toristy.com
+  devContainer:
+    enabled: false
+
+php-fpm:
+  image:
+    repository: docker.toristy.com/toristy/portal/php
+  devContainer:
+    enabled: false
+
+  env:
+  - name: TORISTY_APP_ENV
+    value: PROD
+  - name: TORISTY_APP_DEBUG
+    value: "0"
+  - name: TORISTY_APP_PHPERRORS
+    value: "0"
+  - name: TORISTY_DB_USER
+    value: toristy
+  - name: TORISTY_DB_HOST
+    value: toristy-mariadb-main-0.toristy-mariadb-main.toristy-main
+  - name: TORISTY_DB_PORT
+    value: "3306"
+  - name: TORISTY_DB_NAME
+    value: toristy
+
+db-maintenance:
+  schedule: "5 * * * *"
+  command: cd /var/app/public && php ./crons/data/db_maintenance.php
+  container: php-fpm
+  pod: "-0"
+  createRbac: true
+
+bokun-imports-check-updated:
+  schedule: "12 * * * *"
+  command: cd /var/app/public && php ./crons/imports/bokun/bokun_imports_check_updated.php
+  container: php-fpm
+  pod: "-0"
+
+bokun-imports-get-list:
+  schedule: "2 * * * *"
+  command: cd /var/app/public && php ./crons/imports/bokun/bokun_imports_get_list.php
+  container: php-fpm
+  pod: "-0"
+
+fareharbor-businessrefresh:
+  schedule: "47 * * * *"
+  command: cd /var/app/public && php ./crons/imports/fareharbor/fareharbor_businessrefresh.php
+  container: php-fpm
+  pod: "-0"
+
+fareharbor-imports-check-updated:
+  schedule: "19 * * * *"
+  command: cd /var/app/public && php ./crons/imports/fareharbor/fareharbor_imports_check_updated.php
+  container: php-fpm
+  pod: "-0"
+
+source-imports-update:
+  schedule: "* * * * *"
+  command: cd /var/app/public && php ./crons/imports/source_imports_update.php
+  container: php-fpm
+  pod: "-0"
+
+sync-daemon:
+  schedule: "* * * * *"
+  command: cd /var/app/public && php ./crons/channels/syncdaemon.php
+  container: php-fpm
+  pod: "-0"
+
+google-things-to-do:
+  schedule: "28 3,15 * * *"
+  command: cd /var/app/public && php ./crons/data/googlethingstodo.php
+  container: php-fpm
+  pod: "-0"
+
+business-updates:
+  schedule: "* * * * *"
+  command: cd /var/app/public && php ./crons/data/businessUpdates.php
+  container: php-fpm
+  pod: "-0"
+
+check-service-health:
+  schedule: "* * * * *"
+  command: cd /var/app/public && php ./crons/data/checkServiceHealth.php
+  container: php-fpm
+  pod: "-0"
+
+update-locations:
+  schedule: "8 * * * *"
+  command: cd /var/app/public && php ./crons/data/updateLocations.php
+  container: php-fpm
+  pod: "-0"
+
+set-updates-to-service-events:
+  schedule: "*/5 * * * *"
+  command: cd /var/app/public && php ./crons/data/setUpdatesToServiceEvents.php
+  container: php-fpm
+  pod: "-0"
+
+add-commissions-to-invoices:
+  schedule: "* * * * *"
+  command: cd /var/app/public && php ./crons/bookings/addCommissionsToInvoices.php
+  container: php-fpm
+  pod: "-0"
+
+stats:
+  schedule: "17 3 * * *"
+  command: cd /var/app/public && php ./crons/data/stats.php
+  container: php-fpm
+  pod: "-0"
+
+build-cache-refresh:
+  schedule: "* * * * *"
+  command: cd /var/app/public && php ./crons/data/build_cache_refresh.php
+  container: php-fpm
+  pod: "-0"
+
+actions:
+  schedule: "* * * * *"
+  command: cd /var/app/public && php ./crons/actions/actions.php
+  container: php-fpm
+  pod: "-0"
+

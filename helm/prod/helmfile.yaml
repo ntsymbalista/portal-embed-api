@@ -1,0 +1,12 @@
+environments:
+  prod:
+
+releases:
+  - name: tori-portal-prod
+    namespace: tori-prod-main
+    chart: ./
+    installed: true
+    values:
+      - ./values.yaml
+    secrets:
+      - ./secrets.yaml

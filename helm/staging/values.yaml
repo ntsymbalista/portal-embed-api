@@ -1,0 +1,43 @@
+
+php-nginx:
+  image:
+    repository: docker.toristy.com/toristy/portal/nginx
+    tag: 3.400.4
+  ingress:
+    annotations:
+      alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-central-1:171481052036:certificate/a915774e-ce82-43b1-a7f1-900c6c6c4624
+      alb.ingress.kubernetes.io/healthcheck-path: /health.php
+    hosts:
+      - host: portaldev.i.toristy.com
+  devContainer:
+    enabled: true
+
+php-fpm:
+  image:
+    repository: docker.toristy.com/toristy/portal/php
+    tag: 3.400.4
+  devContainer:
+    enabled: true
+    image:
+      repository: docker.toristy.com/toristy/portal/php-vscode
+      tag: 3.400.4
+
+
+  env:
+  - name: TORISTY_APP_ENV
+    value: DEV
+  - name: TORISTY_APP_DEBUG
+    value: "1"
+  - name: TORISTY_APP_PHPERRORS
+    value: "1"
+  - name: TORISTY_DB_USER
+    value: toristy
+  - name: TORISTY_DB_PASS
+    value: OVk5Q3g3ZjhuZmZoNnhZcW9rVGplTHRYZ21WTjJDSW4=
+  - name: TORISTY_DB_HOST
+    value: toristy-mariadb-main-0.toristy-mariadb-main.toristy-main
+  - name: TORISTY_DB_PORT
+    value: "3306"
+  - name: TORISTY_DB_NAME
+    value: toristy
+

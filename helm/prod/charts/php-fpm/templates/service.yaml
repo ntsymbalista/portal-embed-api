@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "portal-php.fullname" . }}-fpm
+  labels:
+    {{- include "portal-php.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: php
+      protocol: TCP
+      name: php
+  selector:
+    {{- include "portal-php.selectorLabels" . | nindent 4 }}

@@ -1,0 +1,11 @@
+# Default values for cronjob.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+image: docker.toristy.com/tools/kubectl
+imagePullSecret: nexus
+pod: "-0"
+container: 2
+schedule: 3
+command: 4
+createRbac: false

@@ -1,0 +1,17 @@
+{{- if and .Values.devContainer.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "portal-php.fullname" . }}-vscode
+  labels:
+    {{- include "portal-php.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.devContainer.service.type }}
+  ports:
+    - port: {{ .Values.devContainer.service.port }}
+      targetPort: 3000
+      protocol: TCP
+      name: vscode
+  selector:
+    {{- include "portal-php.selectorLabels" . | nindent 4 }}
+{{- end }}

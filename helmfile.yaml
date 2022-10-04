@@ -1,0 +1,11 @@
+environments:
+  dev:
+  staging:
+  prod:
+
+helmDefaults:
+  atomic: true
+  wait: true
+
+helmfiles:
+  - path: helm/{{ .Environment.Name }}/helmfile.yaml

@@ -1,0 +1,34 @@
+{{- if and .Values.devContainer.enabled .Values.devContainer.ingress.enabled -}}
+{{- $fullName := include "portal-php.fullname" . -}}
+{{- $svcPort := .Values.devContainer.service.port -}}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullName }}-vscode
+  labels:
+    {{- include "portal-php.labels" . | nindent 4 }}
+  {{- with .Values.devContainer.ingress.annotations }}
+  annotations:
+    alb.ingress.kubernetes.io/group.name: kube-tori-prod-internal
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}, {"HTTP":80}]'
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/success-codes: "403"
+    alb.ingress.kubernetes.io/target-group-attributes: stickiness.enabled=true,stickiness.lb_cookie.duration_seconds=120
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  ingressClassName: {{ .Values.devContainer.ingress.className }}
+  rules:
+    - host: {{ print $fullName "-code.i.toristy.com" | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullName }}-vscode
+                port:
+                  number: {{ $svcPort }}
+{{- end }}

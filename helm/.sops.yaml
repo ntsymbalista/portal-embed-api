@@ -1,0 +1,2 @@
+creation_rules:
+  - kms: 'arn:aws:kms:eu-central-1:171481052036:key/mrk-453b63cf97d148009b2c784467b8fda6'

@@ -1,0 +1,97 @@
+apiVersion: v2
+name: toristy-portal
+description: A Helm chart for Kubernetes
+
+# A chart can be either an 'application' or a 'library' chart.
+#
+# Application charts are a collection of templates that can be packaged into versioned archives
+# to be deployed.
+#
+# Library charts provide useful utilities or functions for the chart developer. They're included as
+# a dependency of application charts to inject those utilities and functions into the rendering
+# pipeline. Library charts do not define any templates and therefore cannot be deployed.
+type: application
+
+dependencies:
+  - name: php-fpm
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.4
+  - name: php-nginx
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: db-maintenance
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: bokun-imports-check-updated
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: bokun-imports-get-list
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: fareharbor-businessrefresh
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: fareharbor-imports-check-updated
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: source-imports-update
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: sync-daemon
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: google-things-to-do
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: business-updates
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: check-service-health
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: update-locations
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: set-updates-to-service-events
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: add-commissions-to-invoices
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: stats
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: build-cache-refresh
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+  - name: cronjob
+    alias: actions
+    repository: oci://docker.toristy.com/helm
+    version: 0.1.7
+
+
+# This is the chart version. This version number should be incremented each time you make changes
+# to the chart and its templates, including the app version.
+# Versions are expected to follow Semantic Versioning (https://semver.org/)
+version: 0.1.7
+
+# This is the version number of the application being deployed. This version number should be
+# incremented each time you make changes to the application. Versions are not expected to
+# follow Semantic Versioning. They should reflect the version the application is using.
+# It is recommended to use it with quotes.
+appVersion: "3.400.4"
